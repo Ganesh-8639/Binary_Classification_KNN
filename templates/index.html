@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff, #f8fbff, #eef8f6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 50px rgba(15, 70, 120, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.12);
+        }
+
+        .brand h1 {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            color: #1e3a5f;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin: 8px 0 22px;
+        }
+
+        .badge {
+            width: fit-content;
+            margin: 0 auto 25px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .form-title span {
+            color: #0d9488;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            margin: 25px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #1e293b;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus, select:focus {
+            border-color: #3b82f6;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+        }
+
+        .prediction {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            color: white;
+            text-align: center;
+        }
+
+        .prediction-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .prediction-value {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 550px) {
+            .main-card {
+                padding: 30px 20px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-card">
+
+        <div class="brand">
+            <h1>Heart Disease Predictor</h1>
+        </div>
+
+        <div class="tagline">
+            Machine Learning • Binary Classification
+        </div>
+
+        <div class="badge">
+            ML Prediction System
+        </div>
+
+        <div class="form-title">
+            Enter Health Details to <span>Predict Heart Disease</span>
+        </div>
+
+        <form action="/predict" method="post">
+
+            <!-- Personal Information -->
+
+            <div class="section-title">01. Personal Information</div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" name="age"
+                        placeholder="Enter your age" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>BMI</label>
+                    <input type="number" name="bmi"
+                        placeholder="Enter BMI" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Sleep Hours</label>
+                    <input type="number" name="sleep_hours"
+                        placeholder="Enter sleep hours" step="any" required>
+                </div>
+
+            </div>
+
+            <!-- Medical Information -->
+
+            <div class="section-title">02. Medical Information</div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Blood Pressure</label>
+                    <input type="number" name="blood_pressure"
+                        placeholder="Enter blood pressure" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Cholesterol Level</label>
+                    <input type="number" name="cholesterol_level"
+                        placeholder="Enter cholesterol level" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Diabetes</label>
+                    <select name="diabetes" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>High Blood Pressure</label>
+                    <select name="high_blood_pressure" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Low HDL Cholesterol</label>
+                    <select name="low_hdl_cholesterol" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>High LDL Cholesterol</label>
+                    <select name="high_ldl_cholesterol" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Triglyceride Level</label>
+                    <input type="number" name="triglyceride_level"
+                        placeholder="Enter triglyceride level" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Fasting Blood Sugar</label>
+                    <input type="number" name="fasting_blood_sugar"
+                        placeholder="Enter fasting blood sugar" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>CRP Level</label>
+                    <input type="number" name="crp_level"
+                        placeholder="Enter CRP level" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Homocysteine Level</label>
+                    <input type="number" name="homocysteine_level"
+                        placeholder="Enter homocysteine level" step="any" required>
+                </div>
+
+            </div>
+
+            <!-- Lifestyle Information -->
+
+            <div class="section-title">03. Lifestyle Information</div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label>Exercise Habits</label>
+                    <select name="exercise_habits" required>
+                        <option value="" disabled selected>Select habits</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Smoking</label>
+                    <select name="smoking" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Family Heart Disease</label>
+                    <select name="family_heart_disease" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Alcohol Consumption</label>
+                    <select name="alcohol_consumption" required>
+                        <option value="" disabled selected>Select consumption</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Stress Level</label>
+                    <select name="stress_level" required>
+                        <option value="" disabled selected>Select stress level</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Sugar Consumption</label>
+                    <select name="sugar_consumption" required>
+                        <option value="" disabled selected>Select consumption</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Predict Heart Disease
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="prediction">
+            <div class="prediction-label">Prediction Result</div>
+            <div class="prediction-value">{{ prediction_text }}</div>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Binary Classification Project • Heart Disease Prediction
+        </div>
+
+    </div>
+
+</body>
+</html>
